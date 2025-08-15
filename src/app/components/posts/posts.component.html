@@ -1,0 +1,15 @@
+<button (click)="toggleForm()">
+  {{ showForm ? 'Hide Form' : 'Add Post' }}
+</button>
+
+<app-add-post-form *ngIf="showForm" (postCreated)="addPost($event)"></app-add-post-form>
+
+<div *ngFor="let post of posts">
+  <app-post-item
+    [title]="post.title"
+    [content]="post.content"
+    [date]="post.date"
+    [likes]="post.likes"
+    (likeClicked)="likePost(post.id)">
+  </app-post-item>
+</div>
